@@ -33,11 +33,21 @@ public final class GboardCustomThemeCatalog {
                 themes.add(new Theme(theme.getString("name"), theme.getString("entry"),
                         preview, theme.optBoolean("preferKeyBorder", false)));
             }
+            String asset = packJson.optString("asset", "");
+            String url = asset.isEmpty() ? packJson.getString("url") : packJson.optString("url", "");
+            if (!asset.isEmpty() && !isBundledPackAsset(asset)) {
+                throw new IllegalStateException("Unsafe bundled theme pack asset");
+            }
             packs.add(new Pack(packJson.getString("name"), packJson.optString("author", ""),
-                    packJson.getString("url"), packJson.getString("sha256").toLowerCase(java.util.Locale.US),
+                    url, asset, packJson.getString("sha256").toLowerCase(java.util.Locale.US),
                     packJson.getLong("bytes"), themes));
         }
         return Collections.unmodifiableList(packs);
+    }
+
+    static boolean isBundledPackAsset(String asset) {
+        return asset != null && asset.startsWith("gboard-custom-themes/packs/")
+                && asset.endsWith(".zip") && GboardThemeImportContract.isSafeEntryName(asset);
     }
 
     private static String readUtf8(InputStream input) throws Exception {
@@ -49,11 +59,12 @@ public final class GboardCustomThemeCatalog {
     }
 
     public static final class Pack {
-        public final String name, author, url, sha256;
+        public final String name, author, url, asset, sha256;
         public final long bytes;
         public final List<Theme> themes;
-        Pack(String name, String author, String url, String sha256, long bytes, List<Theme> themes) {
-            this.name = name; this.author = author; this.url = url; this.sha256 = sha256; this.bytes = bytes;
+        Pack(String name, String author, String url, String asset, String sha256, long bytes, List<Theme> themes) {
+            this.name = name; this.author = author; this.url = url; this.asset = asset;
+            this.sha256 = sha256; this.bytes = bytes;
             this.themes = Collections.unmodifiableList(new ArrayList<Theme>(themes));
         }
     }

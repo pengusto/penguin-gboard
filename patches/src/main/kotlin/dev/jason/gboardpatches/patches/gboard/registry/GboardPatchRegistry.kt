@@ -107,6 +107,7 @@ import dev.jason.gboardpatches.patches.gboard.features.zhuyinbottomrow.gboardZhu
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_DEFAULT_PATCHED_PACKAGE_NAME
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PACKAGE_NAME
+import dev.jason.gboardpatches.patches.shared.Constants.GBOARDWU_PATCHED_PACKAGE_NAME
 
 @Suppress("unused")
 val gboardLanguageModelVersionsPatch = gboardPublicResourcePatch(
@@ -892,8 +893,8 @@ val gboardZhuyinBottomRowWeightPatch = gboardPublicResourcePatch(
 val gboardPackageRenamePatch = gboardPublicResourcePatch(
     featureId = "package_rename",
     name = "Package Rename",
-    description = "將套件名稱改成可自訂的值(預設 dev.jason.com...latin)，並可自訂 App 名稱，以便共存安裝\n" +
-        "Rename the package to a configurable name (default dev.jason.com...latin) and allow a " +
+    description = "將套件名稱改成可自訂的值(預設 io.github.pengusto.penguingboard)，並可自訂 App 名稱，以便共存安裝\n" +
+        "Rename the package to a configurable name (default io.github.pengusto.penguingboard) and allow a " +
         "custom app name so it can be installed alongside the official Gboard.",
     default = true
 ) {
@@ -901,8 +902,9 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
 
     val appDisplayName = stringOption(
         key = "app_display_name",
-        default = "GboardWu",
+        default = "Penguin Gboard",
         values = linkedMapOf(
+            "Penguin Gboard" to "Penguin Gboard",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",
@@ -921,6 +923,7 @@ val gboardPackageRenamePatch = gboardPublicResourcePatch(
         default = GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
         values = linkedMapOf(
             GBOARD_DEFAULT_PATCHED_PACKAGE_NAME to GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
+            GBOARDWU_PATCHED_PACKAGE_NAME to GBOARDWU_PATCHED_PACKAGE_NAME,
             GBOARD_PACKAGE_NAME to GBOARD_PACKAGE_NAME,
         ),
         title = "套件名稱 / Package name",

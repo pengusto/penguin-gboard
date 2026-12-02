@@ -97,20 +97,30 @@ public final class GboardCustomThemeRepository {
         staging.delete();
         HttpURLConnection connection = null;
         try {
-            URL url = new URL(pack.url);
-            if (!"https".equalsIgnoreCase(url.getProtocol())) throw new IOException("HTTPS is required");
-            connection = (HttpURLConnection) url.openConnection();
-            connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            connection.setReadTimeout(READ_TIMEOUT_MS);
-            connection.setInstanceFollowRedirects(true);
-            connection.setRequestProperty("Accept", "application/zip, application/octet-stream");
-            int status = connection.getResponseCode();
-            if (status < 200 || status >= 300) throw new IOException("Theme source HTTP " + status);
-            long length = connection.getContentLengthLong();
-            if (length > GboardThemeImportContract.MAX_SOURCE_BYTES) throw new IOException("Pack exceeds size limit");
-            try (InputStream input = connection.getInputStream()) {
-                copyBounded(input, staging, GboardThemeImportContract.MAX_SOURCE_BYTES,
-                        progress, length > 0 ? length : pack.bytes);
+            if (!pack.asset.isEmpty()) {
+                if (!GboardCustomThemeCatalog.isBundledPackAsset(pack.asset)) {
+                    throw new IOException("Unsafe bundled theme pack asset");
+                }
+                try (InputStream input = context.getAssets().open(pack.asset)) {
+                    copyBounded(input, staging, GboardThemeImportContract.MAX_SOURCE_BYTES,
+                            progress, pack.bytes);
+                }
+            } else {
+                URL url = new URL(pack.url);
+                if (!"https".equalsIgnoreCase(url.getProtocol())) throw new IOException("HTTPS is required");
+                connection = (HttpURLConnection) url.openConnection();
+                connection.setConnectTimeout(CONNECT_TIMEOUT_MS);
+                connection.setReadTimeout(READ_TIMEOUT_MS);
+                connection.setInstanceFollowRedirects(true);
+                connection.setRequestProperty("Accept", "application/zip, application/octet-stream");
+                int status = connection.getResponseCode();
+                if (status < 200 || status >= 300) throw new IOException("Theme source HTTP " + status);
+                long length = connection.getContentLengthLong();
+                if (length > GboardThemeImportContract.MAX_SOURCE_BYTES) throw new IOException("Pack exceeds size limit");
+                try (InputStream input = connection.getInputStream()) {
+                    copyBounded(input, staging, GboardThemeImportContract.MAX_SOURCE_BYTES,
+                            progress, length > 0 ? length : pack.bytes);
+                }
             }
             if (!pack.sha256.equals(sha256(staging))) throw new IOException("Pack SHA-256 mismatch");
             if (!staging.renameTo(cached)) throw new IOException("Cannot commit theme pack cache");

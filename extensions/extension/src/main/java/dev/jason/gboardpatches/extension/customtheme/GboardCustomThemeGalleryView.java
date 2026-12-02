@@ -456,18 +456,21 @@ final class GboardCustomThemeGalleryView {
         final GboardCustomThemeCatalog.Pack pack = selectedPack;
         GboardPatchesSettings.preferences(context).edit()
                 .putString(SELECTED_PACK_KEY, pack.sha256).commit();
-        boolean cached = GboardCustomThemeRepository.isCached(context, pack);
-        progress.setIndeterminate(cached);
+        boolean availableLocally = !pack.asset.isEmpty()
+                || GboardCustomThemeRepository.isCached(context, pack);
+        progress.setIndeterminate(availableLocally);
         progress.setVisibility(View.VISIBLE);
         status.setText(GboardSettingsText.format(context,
-                cached ? R.string.gboard_patches_custom_theme_applying
+                availableLocally ? R.string.gboard_patches_custom_theme_applying
                         : R.string.gboard_patches_custom_theme_downloading,
-                cached ? theme.name : pack.name));
+                availableLocally ? theme.name : pack.name));
         worker.execute(() -> {
             try {
+                GboardCustomThemeRepository.Progress downloadProgress = pack.asset.isEmpty()
+                        ? (done, total) -> postSafely(() -> updateDownloadProgress(pack, done, total))
+                        : null;
                 File inner = GboardCustomThemeRepository.extractTheme(context, pack, theme,
-                        (done, total) -> postSafely(
-                                () -> updateDownloadProgress(pack, done, total)));
+                        downloadProgress);
                 GboardCustomThemeInstaller.install(context, inner, theme.preferKeyBorder);
                 postSafely(() -> handleCommittedInstall(theme.name));
             } catch (Throwable failure) {

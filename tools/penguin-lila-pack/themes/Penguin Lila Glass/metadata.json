@@ -1,0 +1,9 @@
+{
+  "format_version": 3,
+  "id": "io.github.pengusto.gboard.lila.glass",
+  "name": "Penguin Lila Glass",
+  "is_light_theme": false,
+  "prefer_key_border": true,
+  "lock_key_border": true,
+  "style_sheets": ["lila.css"]
+}

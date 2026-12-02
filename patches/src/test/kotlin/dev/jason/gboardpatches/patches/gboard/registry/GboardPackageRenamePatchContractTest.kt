@@ -4,6 +4,7 @@ import com.google.gson.JsonParser
 import dev.jason.gboardpatches.patches.shared.Constants.COMPATIBILITY_GBOARD
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_PACKAGE_NAME
 import dev.jason.gboardpatches.patches.shared.Constants.GBOARD_DEFAULT_PATCHED_PACKAGE_NAME
+import dev.jason.gboardpatches.patches.shared.Constants.GBOARDWU_PATCHED_PACKAGE_NAME
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -34,6 +35,7 @@ class GboardPackageRenamePatchContractTest {
         assertEquals(
             linkedMapOf(
                 GBOARD_DEFAULT_PATCHED_PACKAGE_NAME to GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
+                GBOARDWU_PATCHED_PACKAGE_NAME to GBOARDWU_PATCHED_PACKAGE_NAME,
                 GBOARD_PACKAGE_NAME to GBOARD_PACKAGE_NAME,
             ),
             packageOption.values,
@@ -52,9 +54,10 @@ class GboardPackageRenamePatchContractTest {
             patch.dependencies.single().description,
         )
         assertEquals("com.google.android.inputmethod.latin", GBOARD_PACKAGE_NAME)
+        assertEquals("io.github.pengusto.penguingboard", GBOARD_DEFAULT_PATCHED_PACKAGE_NAME)
         assertEquals(
             "dev.jason.com.google.android.inputmethod.latin",
-            GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
+            GBOARDWU_PATCHED_PACKAGE_NAME,
         )
 
         val compatibilities = checkNotNull(patch.compatibility)
@@ -93,6 +96,7 @@ class GboardPackageRenamePatchContractTest {
         assertEquals(
             listOf(
                 GBOARD_DEFAULT_PATCHED_PACKAGE_NAME to GBOARD_DEFAULT_PATCHED_PACKAGE_NAME,
+                GBOARDWU_PATCHED_PACKAGE_NAME to GBOARDWU_PATCHED_PACKAGE_NAME,
                 GBOARD_PACKAGE_NAME to GBOARD_PACKAGE_NAME,
             ),
             packageOption.getAsJsonObject("values").entrySet().map { entry ->
@@ -148,8 +152,8 @@ class GboardPackageRenamePatchContractTest {
     private companion object {
         const val TARGET_VERSION = "18.5.4.993608717-release-arm64-v8a"
         const val PACKAGE_RENAME_DESCRIPTION =
-            "將套件名稱改成可自訂的值(預設 dev.jason.com...latin)，並可自訂 App 名稱，以便共存安裝\n" +
-                "Rename the package to a configurable name (default dev.jason.com...latin) and " +
+            "將套件名稱改成可自訂的值(預設 io.github.pengusto.penguingboard)，並可自訂 App 名稱，以便共存安裝\n" +
+                "Rename the package to a configurable name (default io.github.pengusto.penguingboard) and " +
                 "allow a custom app name so it can be installed alongside the official Gboard."
         const val PACKAGE_NAME_OPTION_KEY = "package_name"
         const val PACKAGE_NAME_OPTION_TITLE = "套件名稱 / Package name"
@@ -164,8 +168,9 @@ class GboardPackageRenamePatchContractTest {
         const val APP_DISPLAY_NAME_OPTION_KEY = "app_display_name"
         const val APP_DISPLAY_NAME_OPTION_TITLE = "App 名稱 / App name"
         const val APP_DISPLAY_NAME_OPTION_DESCRIPTION = ""
-        const val APP_DISPLAY_NAME_DEFAULT = "GboardWu"
+        const val APP_DISPLAY_NAME_DEFAULT = "Penguin Gboard"
         val APP_DISPLAY_NAME_PRESETS = linkedMapOf(
+            "Penguin Gboard" to "Penguin Gboard",
             "Gboard" to "Gboard",
             "Gboard Dev" to "Gboard Dev",
             "Gboard Patches" to "Gboard Patches",

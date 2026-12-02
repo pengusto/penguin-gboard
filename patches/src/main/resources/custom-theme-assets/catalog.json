@@ -4,6 +4,74 @@
     "commit":  "4a8187dbe6b530c012e5996089c6a6246f42c65b",
     "sourceCommitTime":  "2024-12-27T14:01:21+01:00",
     "packs":  [
+{
+    "name": "Penguin Lila",
+    "author": "Penguin Patches",
+    "fileName": "penguin-lila.zip",
+    "asset": "gboard-custom-themes/packs/penguin-lila.zip",
+    "sha256": "e9c0fcd3ea0e77e4ce37a8dcf1ef069a934e7f21dc05f7992002388c9c3336e7",
+    "bytes": 2000,
+    "themes": [
+        {
+            "name": "Penguin Lila Glass",
+            "entry": "Penguin Lila Glass.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Lila Kontrast",
+            "entry": "Penguin Lila Kontrast.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        }
+    ]
+},
+{
+    "name": "Penguin Glass",
+    "author": "Local OPPO/Rboard-derived experiment",
+    "fileName": "Penguin-Glass.zip",
+    "sha256": "d9610e0b1b230a6baca9d7c345dc60fcaba3bba4b10ba9fbbc9c68694d2e763c",
+    "bytes": 18011,
+    "themes": [
+        {
+            "name": "Penguin Amber",
+            "entry": "Penguin Amber.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Amethyst",
+            "entry": "Penguin Amethyst.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Emerald",
+            "entry": "Penguin Emerald.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Ice",
+            "entry": "Penguin Ice.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Rose",
+            "entry": "Penguin Rose.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Sapphire",
+            "entry": "Penguin Sapphire.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        }
+    ],
+    "asset": "gboard-custom-themes/packs/penguin-glass.zip"
+},
                   {
                       "name":  "3D Theme Pack",
                       "author":  "Fakefams",

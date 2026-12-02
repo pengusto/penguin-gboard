@@ -1,0 +1,67 @@
+/*
+ * Independently authored high-contrast Lila palette. Every label sits on its own dark,
+ * nearly opaque keycap, so it stays readable when Frosted Glass shows a white or bright
+ * app behind a mostly transparent keyboard.
+ */
+@def contrast_surface #2A1B4DFF;
+@def contrast_key #24163FEB;
+@def contrast_key_function #170D2DF2;
+@def contrast_key_pressed #5B21B6FF;
+@def contrast_accent #7C3AEDFF;
+@def contrast_accent_pressed #A78BFAFF;
+@def contrast_text #FFFFFFFF;
+@def contrast_text_secondary #DDD0FFFF;
+@def default_background_corner_radius 18;
+
+.keyboard-base-area,
+.keyboard-body-area,
+.keyboard-header-area,
+.candidates-area,
+.popup,
+.popup_v2 { background_color: @contrast_surface; }
+
+.label, .icon { color: @contrast_text; }
+.label.secondary, .label.dynamic { color: @contrast_text_secondary; }
+.label.for-space-key { color: @contrast_text_secondary; }
+.label.for-candidate-key, .label.for-candidate-key:selected { color: @contrast_text; }
+.icon.for-action-key { color: @contrast_text; }
+.track.for-gesture { color: @contrast_accent_pressed; }
+
+.keytop { background_color: @contrast_key; background_corner_radius: @default_background_corner_radius; }
+.keytop:pressed { background_color: @contrast_key_pressed; }
+
+.keytop.with-popup,
+.keytop.for-bottom-key,
+.keytop.for-bottom-key.with-popup,
+.keytop.for-candidate-key,
+.space_bar {
+    background_color: @contrast_key;
+    background_corner_radius: 8;
+}
+
+.keytop.dark,
+.keytop.dark.for-bottom-key.pill-shaped.pill-colored,
+.keytop.dark.for-bottom-key.with-popup {
+    background_color: @contrast_key_function;
+    background_corner_radius: 8;
+}
+
+.keytop.with-popup:pressed,
+.keytop.dark:pressed,
+.keytop.dark.for-bottom-key.pill-shaped.pill-colored:pressed,
+.keytop.dark.for-bottom-key.with-popup:pressed,
+.keytop.for-bottom-key:pressed,
+.keytop.for-bottom-key.with-popup:pressed,
+.keytop.for-candidate-key:pressed,
+.space_bar:pressed {
+    background_color: @contrast_key_pressed;
+}
+
+.keytop.for-action-key { background_color: @contrast_accent; }
+.keytop.for-action-key:pressed { background_color: @contrast_accent_pressed; }
+.background-icon.for-action-key { color: @contrast_accent; }
+.background-icon.for-action-key:pressed { color: @contrast_accent_pressed; }
+
+.popup-item:pressed,
+.popup-item.for-action-popup:pressed { background_color: @contrast_accent; }
+.label.for-popup-item, .icon.for-popup-item { color: @contrast_text; }

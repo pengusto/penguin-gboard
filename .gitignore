@@ -136,3 +136,7 @@ local.properties
 # Local Python caches
 __pycache__/
 *.py[cod]
+
+# The independently authored Penguin Lila pack is tracked. The Rboard/OPPO-derived
+# penguin-glass.zip stays private and remains ignored by the *.zip rule above.
+!patches/src/main/resources/custom-theme-assets/packs/penguin-lila.zip
