@@ -78,7 +78,7 @@ public final class LanFtpPreferencesTest {
     }
 
     @Test
-    public void defaultsAreDisabledWritableAnonymousAndBounded() {
+    public void defaultsAreDisabledReadOnlyAuthenticatedAndBounded() {
         InMemorySharedPreferences preferences = new InMemorySharedPreferences();
 
         LanFtpPreferences.ensureDefaults(preferences);
@@ -87,14 +87,31 @@ public final class LanFtpPreferencesTest {
         Assert.assertFalse(snapshot.enabled);
         Assert.assertEquals(2121, snapshot.controlPort);
         Assert.assertEquals("file:///sdcard", snapshot.rootTreeUri);
-        Assert.assertFalse(snapshot.readOnly);
-        Assert.assertTrue(snapshot.allowAnonymous);
+        Assert.assertTrue(snapshot.readOnly);
+        Assert.assertFalse(snapshot.allowAnonymous);
         Assert.assertEquals("gboard", snapshot.username);
         Assert.assertTrue(snapshot.password.matches("[a-z]{6}"));
         Assert.assertEquals(50000, snapshot.passivePortStart);
         Assert.assertEquals(50009, snapshot.passivePortEnd);
         Assert.assertEquals(4, snapshot.maxSessions);
         Assert.assertEquals(15 * 60_000L, snapshot.idleTimeoutMs);
+    }
+
+    @Test
+    public void existingExplicitFtpChoicesRemainUnchanged() {
+        InMemorySharedPreferences preferences = new InMemorySharedPreferences();
+        preferences.edit()
+                .putBoolean(LanFtpPreferences.PREF_KEY_ENABLED, true)
+                .putBoolean(LanFtpPreferences.PREF_KEY_READ_ONLY, false)
+                .putBoolean(LanFtpPreferences.PREF_KEY_ALLOW_ANONYMOUS, true)
+                .putString(LanFtpPreferences.PREF_KEY_ROOT_TREE_URI, "file:///sdcard")
+                .putString(LanFtpPreferences.PREF_KEY_PASSWORD, "abcdef")
+                .commit();
+
+        LanFtpPreferences.Snapshot snapshot = LanFtpPreferences.read(preferences);
+        Assert.assertTrue(snapshot.enabled);
+        Assert.assertFalse(snapshot.readOnly);
+        Assert.assertTrue(snapshot.allowAnonymous);
     }
 
     @Test
@@ -114,7 +131,7 @@ public final class LanFtpPreferencesTest {
         Assert.assertEquals(2121, snapshot.controlPort);
         Assert.assertEquals("file:///sdcard", snapshot.rootTreeUri);
         Assert.assertTrue(snapshot.readOnly);
-        Assert.assertTrue(snapshot.allowAnonymous);
+        Assert.assertFalse(snapshot.allowAnonymous);
         Assert.assertEquals("gboard", snapshot.username);
         Assert.assertTrue(snapshot.password.matches("[a-z]{6}"));
     }

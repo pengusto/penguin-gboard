@@ -278,7 +278,7 @@ val gboardFloatingWebSearchPatch = gboardPublicResourcePatch(
     name = "Floating Web Search",
     description = "直接從 Gboard 開啟懸浮網頁，快速搜尋需要的資訊。\n" +
         "Open a floating web page directly from Gboard to quickly search for the information you need.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -347,7 +347,7 @@ val gboardAdvancedVoiceTypingPatch = gboardPublicResourcePatch(
     name = "Advanced Voice Typing",
     description = "啟用進階語音輸入（包含自動標點功能），並另外為不支援進階語音輸入的繁體中文語音啟用自動標點\n" +
         "Enable Advanced Voice Typing with automatic punctuation, and separately enable automatic punctuation for Traditional Chinese voice typing, which does not support Advanced Voice Typing.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -715,7 +715,7 @@ val gboardWebClipboardPatch = gboardPublicResourcePatch(
     featureId = "web_clipboard",
     name = "Web Clipboard",
     description = "新增手機自架的 Web Clipboard，支援瀏覽器同步、配對碼與快速設定開關\nAdd the phone-hosted Web Clipboard with browser sync, pairing, and a Quick Settings Tile.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -734,7 +734,7 @@ val gboardLanFtpServerPatch = gboardPublicResourcePatch(
     name = "FTP Server",
     description = "新增區域網路 FTP 伺服器，支援檔案瀏覽、傳輸與下載續傳\n" +
         "Add a LAN FTP server with file browsing, transfers, and download resume.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -814,7 +814,7 @@ val gboardAiWritingToolsPatch = gboardPublicResourcePatch(
     featureId = "ai_writing_tools",
     name = "AI Writing Tools",
     description = "啟用 AI 撰寫工具，支援所有語言\nEnable AI writing tools with support for all languages.",
-    default = true
+    default = false
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 
@@ -831,7 +831,7 @@ val gboardOcrScanTextPatch = gboardPublicResourcePatch(
     name = "Enable OCR / Scan Text",
     description = "啟用 OCR / 掃描文字功能，支援 拉丁、中文、日文、韓文 與 天城文 辨識後端\n" +
         "Enable the OCR / Scan Text feature with Latin, Chinese, Japanese, Korean, and Devanagari recognition backends.",
-    default = true,
+    default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
 

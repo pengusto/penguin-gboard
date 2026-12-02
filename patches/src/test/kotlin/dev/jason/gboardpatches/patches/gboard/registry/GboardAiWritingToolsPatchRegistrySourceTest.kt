@@ -41,7 +41,7 @@ class GboardAiWritingToolsPatchRegistrySourceTest {
         assertTrue(source.contains("val gboardAiWritingToolsPatch = gboardPublicResourcePatch("))
         assertTrue(source.contains("name = \"AI Writing Tools\""))
         assertTrue(source.contains("description = \"啟用 AI 撰寫工具，支援所有語言\\nEnable AI writing tools with support for all languages.\""))
-        assertTrue(source.contains("default = true"))
+        assertFalse(gboardAiWritingToolsPatch.default)
         assertTrue(source.contains("gboardAiWritingToolsFeatureMarkerPatch"))
         assertTrue(source.contains("gboardAiWritingToolsFlagValuePatch"))
         assertFalse(source.contains("gboardAiWritingTools1803AutoFixRoutePatch"))
@@ -91,7 +91,7 @@ class GboardAiWritingToolsPatchRegistrySourceTest {
         val writingTools = patches.single { patch ->
             patch.get("name").asString == "AI Writing Tools"
         }
-        assertTrue(writingTools.get("use").asBoolean)
+        assertFalse(writingTools.get("use").asBoolean)
         assertTrue(writingTools.getAsJsonArray("dependencies").isEmpty)
         assertEquals(
             listOf("18.5.4.993608717-release-arm64-v8a"),
