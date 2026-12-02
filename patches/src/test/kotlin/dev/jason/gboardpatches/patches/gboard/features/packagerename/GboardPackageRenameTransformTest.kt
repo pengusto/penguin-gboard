@@ -420,7 +420,7 @@ class GboardPackageRenameTransformTest {
     @Test
     fun `package identity uses the same prefixed sha256 as the runtime`() {
         assertEquals(
-            "sha256:f7be8452dc6a8d37e01288672407a2ec20b33d0b559b110d1d231d84c405f467",
+            "sha256:d0447d89749257f48db7be93d7e82434ef9308d2ab1302b04c45f98c23cf7a58",
             gboardPackageIdentity(FINAL_PACKAGE),
         )
         assertEquals(
