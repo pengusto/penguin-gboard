@@ -1,6 +1,6 @@
 {
   "format_version": 3,
-  "id": "io.github.pengusto.gboard.lila.glass",
+  "id": "io.github.pengusto.gboard.lila.glass.v1",
   "name": "Penguin Lila Glass",
   "is_light_theme": false,
   "prefer_key_border": true,

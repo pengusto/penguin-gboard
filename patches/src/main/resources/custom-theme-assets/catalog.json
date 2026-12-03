@@ -9,12 +9,18 @@
     "author": "Penguin Patches",
     "fileName": "penguin-lila.zip",
     "asset": "gboard-custom-themes/packs/penguin-lila.zip",
-    "sha256": "e9c0fcd3ea0e77e4ce37a8dcf1ef069a934e7f21dc05f7992002388c9c3336e7",
-    "bytes": 2000,
+    "sha256": "5ad42026420aeac9388f309a2adce6e59391e38fcef0ec3ecce52a46bfc23be5",
+    "bytes": 3433,
     "themes": [
         {
             "name": "Penguin Lila Glass",
             "entry": "Penguin Lila Glass.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Lila Klar",
+            "entry": "Penguin Lila Klar.zip",
             "preview": null,
             "preferKeyBorder": true
         },

@@ -51,7 +51,10 @@ class GboardCustomThemeAssetsPatchTest {
         val themeSources = Path.of("../tools/penguin-lila-pack/themes")
         val inner = unzip(bytes)
         val themeNames = pack.getAsJsonArray("themes").map { it.asJsonObject.get("name").asString }
-        assertEquals(listOf("Penguin Lila Glass", "Penguin Lila Kontrast"), themeNames)
+        assertEquals(
+            listOf("Penguin Lila Glass", "Penguin Lila Klar", "Penguin Lila Kontrast"),
+            themeNames,
+        )
         assertEquals(themeNames.map { name -> "$name.zip" }.toSet(), inner.keys)
         for (name in themeNames) {
             val themeFiles = unzip(checkNotNull(inner["$name.zip"]))

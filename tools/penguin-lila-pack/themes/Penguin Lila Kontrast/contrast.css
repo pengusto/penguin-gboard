@@ -65,3 +65,8 @@
 .popup-item:pressed,
 .popup-item.for-action-popup:pressed { background_color: @contrast_accent; }
 .label.for-popup-item, .icon.for-popup-item { color: @contrast_text; }
+
+/* Toolbar icons keep full opacity over a translucent panel. */
+.icon.access-point-item,
+.icon.extension-tab { color: @contrast_text; alpha: 1; }
+.background-icon.access-points-menu { color: @contrast_text; }

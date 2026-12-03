@@ -41,3 +41,8 @@
 .keytop.for-candidate-key:pressed {
     background_color: @penguin_lila_pressed;
 }
+
+/* Toolbar icons keep full opacity over a translucent panel. */
+.icon.access-point-item,
+.icon.extension-tab { color: @penguin_lila_text; alpha: 1; }
+.background-icon.access-points-menu { color: @penguin_lila_text; }
