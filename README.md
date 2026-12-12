@@ -12,7 +12,7 @@
 
 ## About Penguin Gboard
 
-Penguin Gboard is a modified version of Gboard Patches (GboardWu) 4.7.0 by Jason Wu. Nearly all patches, tools and documentation below are his work. Please credit and support the original project.
+Penguin Gboard is a modified version of Gboard Patches (GboardWu) 5.0.1 by Jason Wu. Nearly all patches, tools and documentation below are his work. Please credit and support the original project.
 
 Changes in this version:
 
@@ -20,12 +20,12 @@ Changes in this version:
 - Network extras are opt-in. FTP Server, Web Clipboard, Floating Web Search, Advanced Voice Typing, AI Writing Tools and OCR are disabled by default, and the FTP server is locked down further.
 - Six bundled "Penguin Glas" themes (Lila, Blau, Gruen, Rose, Bernstein, Neutral), written for this project.
 
-Target: Gboard `18.5.4.993608717` (arm64-v8a). The full list of changes is in the Git history of this repository.
+Target: Gboard `18.8.3.1022711984` (arm64-v8a). The full list of changes is in the Git history of this repository.
 
 ### Install
 
 1. Install [Morphe Manager](https://morphe.software) and add this repository as a patch source: [Open in Morphe](https://morphe.software/add-source?github=pengusto/penguin-gboard), or add `https://github.com/pengusto/penguin-gboard` manually.
-2. Patch Gboard `18.5.4.993608717` (arm64-v8a). The patches only support this exact version.
+2. Patch Gboard `18.8.3.1022711984` (arm64-v8a). The patches only support this exact version.
 3. Install the result. It appears as **Penguin Gboard** next to your existing keyboards. Enable it under Settings → System → Keyboard → On-screen keyboard and select it as the default keyboard.
 
 The patch bundle (`.mpp`) is also attached to every [release](https://github.com/pengusto/penguin-gboard/releases).

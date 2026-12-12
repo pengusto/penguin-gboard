@@ -193,12 +193,12 @@ val generateGboardVersionBindings = tasks.register<GenerateTargetBindingsTask>(
 
 patches {
     about {
-        name = "Gboard Patches"
-        description = "Morphe patches for Gboard."
-        source = "https://github.com/jasonwu1994/gboard-patches"
-        author = "Jason Wu"
-        contact = "https://github.com/jasonwu1994/gboard-patches/issues"
-        website = "https://github.com/jasonwu1994/gboard-patches"
+        name = "Penguin Gboard"
+        description = "Morphe patches for Gboard, based on Gboard Patches by Jason Wu."
+        source = "https://github.com/pengusto/penguin-gboard"
+        author = "Pengusto, based on work by Jason Wu"
+        contact = "https://github.com/pengusto/penguin-gboard/issues"
+        website = "https://github.com/pengusto/penguin-gboard"
         license = "GPLv3"
     }
 }
