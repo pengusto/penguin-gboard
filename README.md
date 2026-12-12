@@ -22,6 +22,14 @@ Changes in this version:
 
 Target: Gboard `18.5.4.993608717` (arm64-v8a). The full list of changes is in the Git history of this repository.
 
+### Install
+
+1. Install [Morphe Manager](https://morphe.software) and add this repository as a patch source: [Open in Morphe](https://morphe.software/add-source?github=pengusto/penguin-gboard), or add `https://github.com/pengusto/penguin-gboard` manually.
+2. Patch Gboard `18.5.4.993608717` (arm64-v8a). The patches only support this exact version.
+3. Install the result. It appears as **Penguin Gboard** next to your existing keyboards. Enable it under Settings → System → Keyboard → On-screen keyboard and select it as the default keyboard.
+
+The patch bundle (`.mpp`) is also attached to every [release](https://github.com/pengusto/penguin-gboard/releases).
+
 License: GPL-3.0, like the original project (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The source code of every build is available in this repository.
 
 The banner in `assets/penguin/` is AI-generated artwork made for this project.
