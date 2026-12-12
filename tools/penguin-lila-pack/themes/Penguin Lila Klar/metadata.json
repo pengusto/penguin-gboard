@@ -1,9 +1,0 @@
-{
-  "format_version": 3,
-  "id": "io.github.pengusto.gboard.lila.klar.v1",
-  "name": "Penguin Lila Klar",
-  "is_light_theme": false,
-  "prefer_key_border": true,
-  "lock_key_border": true,
-  "style_sheets": ["klar.css"]
-}

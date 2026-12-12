@@ -9,24 +9,42 @@
     "author": "Penguin Patches",
     "fileName": "penguin-lila.zip",
     "asset": "gboard-custom-themes/packs/penguin-lila.zip",
-    "sha256": "5ad42026420aeac9388f309a2adce6e59391e38fcef0ec3ecce52a46bfc23be5",
-    "bytes": 3433,
+    "sha256": "c2979c365ab7d7be6072bd7dc3e039479742546b0917afdc3e89c3cb620b5d99",
+    "bytes": 6906,
     "themes": [
         {
-            "name": "Penguin Lila Glass",
-            "entry": "Penguin Lila Glass.zip",
+            "name": "Penguin Glas Bernstein",
+            "entry": "Penguin Glas Bernstein.zip",
             "preview": null,
             "preferKeyBorder": true
         },
         {
-            "name": "Penguin Lila Klar",
-            "entry": "Penguin Lila Klar.zip",
+            "name": "Penguin Glas Blau",
+            "entry": "Penguin Glas Blau.zip",
             "preview": null,
             "preferKeyBorder": true
         },
         {
-            "name": "Penguin Lila Kontrast",
-            "entry": "Penguin Lila Kontrast.zip",
+            "name": "Penguin Glas Gruen",
+            "entry": "Penguin Glas Gruen.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Glas Lila",
+            "entry": "Penguin Glas Lila.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Glas Neutral",
+            "entry": "Penguin Glas Neutral.zip",
+            "preview": null,
+            "preferKeyBorder": true
+        },
+        {
+            "name": "Penguin Glas Rose",
+            "entry": "Penguin Glas Rose.zip",
             "preview": null,
             "preferKeyBorder": true
         }

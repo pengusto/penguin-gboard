@@ -1,9 +1,0 @@
-{
-  "format_version": 3,
-  "id": "io.github.pengusto.gboard.lila.contrast.v1",
-  "name": "Penguin Lila Kontrast",
-  "is_light_theme": false,
-  "prefer_key_border": true,
-  "lock_key_border": true,
-  "style_sheets": ["contrast.css"]
-}
