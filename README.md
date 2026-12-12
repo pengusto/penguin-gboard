@@ -1,3 +1,35 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/penguin/banner-dark.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/penguin/banner-light.jpg">
+    <img src="assets/penguin/banner-light.jpg" alt="Penguin Gboard banner: a penguin typing on a frosted-glass keyboard with six coloured glass theme swatches">
+  </picture>
+</p>
+
+<p align="center">
+  A personal variant of <a href="https://github.com/jasonwu1994/Gboard-patches">Gboard Patches</a> by <a href="https://github.com/jasonwu1994">Jason Wu</a>.
+</p>
+
+## About Penguin Gboard
+
+Penguin Gboard is a modified version of Gboard Patches (GboardWu) 4.7.0 by Jason Wu. Nearly all patches, tools and documentation below are his work. Please credit and support the original project.
+
+Changes in this version:
+
+- Installs as its own app with the package name `io.github.pengusto.penguingboard`, alongside Google Gboard and GboardWu.
+- Network extras are opt-in. FTP Server, Web Clipboard, Floating Web Search, Advanced Voice Typing, AI Writing Tools and OCR are disabled by default, and the FTP server is locked down further.
+- Six bundled "Penguin Glas" themes (Lila, Blau, Gruen, Rose, Bernstein, Neutral), written for this project.
+
+Target: Gboard `18.5.4.993608717` (arm64-v8a). The full list of changes is in the Git history of this repository.
+
+License: GPL-3.0, like the original project (see [LICENSE](LICENSE) and [NOTICE](NOTICE)). The source code of every build is available in this repository.
+
+The banner in `assets/penguin/` is AI-generated artwork made for this project.
+
+The original project README follows unchanged.
+
+---
+
 <h1 align="center">Gboard Patches</h1>
 
 <p align="center">
